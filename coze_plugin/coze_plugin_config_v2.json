@@ -1,0 +1,160 @@
+{
+  "plugin_info": {
+    "name": "新闻联播文字版",
+    "version": "2.0.0",
+    "description": "基于cn.govopendata.com获取中央电视台新闻联播文字版内容，专为考公学子设计的时政新闻获取工具",
+    "author": "AI时政知识官",
+    "category": "新闻资讯",
+    "tags": ["新闻联播", "时政", "新闻", "考公", "申论", "govopendata", "时政考点"],
+    "icon": "📺",
+    "color": "#FF6B35"
+  },
+  "api_config": {
+    "base_url": "https://cn.govopendata.com/xinwenlianbo",
+    "request_timeout": 10,
+    "max_retries": 3,
+    "retry_delay": 1.0,
+    "user_agents": [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+    ]
+  },
+  "parsing_config": {
+    "primary_parser": "json_ld",
+    "fallback_parser": "html",
+    "date_extraction_patterns": [
+      "(\\d{4})年(\\d{1,2})月(\\d{1,2})日",
+      "(\\d{4})-(\\d{2})-(\\d{2})",
+      "(\\d{8})"
+    ],
+    "news_item_delimiters": ["|", "；", "。"],
+    "min_content_length": 50,
+    "max_title_length": 200,
+    "max_content_length": 2000
+  },
+  "content_analysis": {
+    "exam_point_keywords": {
+      "领导人活动": ["习近平", "李克强", "王沪宁", "赵乐际", "韩正", "蔡奇", "接见", "会见", "出席", "讲话"],
+      "重要会议": ["国务院常务会", "中央政治局", "全国人大常委会", "全国政协", "中央全面深化改革委员会"],
+      "外交活动": ["会见", "会谈", "签署", "合作", "访问", "外交", "国际"],
+      "经济发展": ["GDP", "经济", "增长", "发展", "投资", "消费", "产业", "企业"],
+      "社会民生": ["就业", "教育", "医疗", "住房", "养老", "社保", "民生"],
+      "科技创新": ["科技", "创新", "研发", "人工智能", "数字化", "5G", "芯片"],
+      "生态文明": ["环保", "生态", "绿色", "碳达峰", "碳中和", "污染", "治理"],
+      "乡村振兴": ["乡村振兴", "三农", "农业", "农村", "农民", "脱贫", "扶贫"],
+      "区域发展": ["京津冀", "长三角", "粤港澳大湾区", "长江经济带", "一带一路"]
+    },
+    "importance_scoring": {
+      "领导人活动": 10,
+      "重要会议": 9,
+      "外交活动": 8,
+      "经济发展": 7,
+      "社会民生": 6,
+      "科技创新": 6,
+      "生态文明": 5,
+      "乡村振兴": 5,
+      "区域发展": 4
+    }
+  },
+  "response_config": {
+    "card_format": {
+      "header_style": {
+        "title_color": "#FF6B35",
+        "subtitle_color": "#666666",
+        "background_color": "#FFFFFF"
+      },
+      "body_style": {
+        "text_color": "#333333",
+        "highlight_color": "#FF6B35",
+        "tag_color": "#4CAF50"
+      },
+      "max_news_items": 5,
+      "content_truncate_length": 150
+    },
+    "error_messages": {
+      "network_error": "网络连接异常，请稍后重试",
+      "no_content": "未找到指定日期的新闻联播内容",
+      "invalid_date": "日期格式错误，请使用YYYY-MM-DD格式",
+      "service_unavailable": "服务暂时不可用，请稍后再试"
+    },
+    "success_messages": {
+      "content_fetched": "成功获取新闻联播内容",
+      "multiple_dates": "检测到多个日期，请确认具体日期"
+    }
+  },
+  "date_handling": {
+    "supported_formats": [
+      "YYYY-MM-DD",
+      "YYYYMMDD", 
+      "YYYY年MM月DD日",
+      "MM月DD日",
+      "今天",
+      "昨天",
+      "前天"
+    ],
+    "date_range": {
+      "start_date": "2020-01-01",
+      "end_date": "today",
+      "max_future_days": 1
+    },
+    "timezone": "Asia/Shanghai"
+  },
+  "rate_limiting": {
+    "requests_per_minute": 30,
+    "requests_per_hour": 200,
+    "requests_per_day": 1000,
+    "burst_limit": 5,
+    "cooldown_period": 60
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file_rotation": true,
+    "max_file_size": "10MB",
+    "backup_count": 5,
+    "log_file_path": "logs/news_lianbo_coze_plugin.log"
+  },
+  "monitoring": {
+    "enable_metrics": true,
+    "track_request_latency": true,
+    "track_success_rate": true,
+    "alert_thresholds": {
+      "error_rate": 0.1,
+      "response_time": 5000,
+      "availability": 0.95
+    }
+  },
+  "testing": {
+    "test_dates": [
+      "2025-11-09",
+      "2025-11-10", 
+      "2025-11-11"
+    ],
+    "expected_news_count": {
+      "min": 8,
+      "max": 20
+    },
+    "validation_rules": {
+      "must_have_title": true,
+      "must_have_content": true,
+      "min_content_length": 50,
+      "max_content_length": 5000
+    }
+  },
+  "deployment": {
+    "environment": "production",
+    "region": "china",
+    "scaling": {
+      "min_instances": 1,
+      "max_instances": 5,
+      "target_cpu_utilization": 0.7
+    },
+    "health_check": {
+      "endpoint": "/health",
+      "interval": 30,
+      "timeout": 5,
+      "retries": 3
+    }
+  }
+}

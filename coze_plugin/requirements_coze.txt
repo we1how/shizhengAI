@@ -1,0 +1,9 @@
+# Coze插件依赖包
+# 用于在Coze平台部署新闻联播爬虫插件
+
+coze-bot-sdk>=1.0.0
+requests>=2.25.0
+beautifulsoup4>=4.9.0
+lxml>=4.6.0
+aiohttp>=3.7.0
+python-dateutil>=2.8.0

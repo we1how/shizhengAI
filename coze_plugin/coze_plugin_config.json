@@ -1,0 +1,80 @@
+{
+  "plugin_info": {
+    "name": "新闻联播文字版",
+    "version": "1.0.0",
+    "description": "获取中央电视台新闻联播文字版内容，自动提取重要时政要闻和考点信息",
+    "author": "AI时政知识官",
+    "category": "新闻资讯",
+    "tags": ["新闻联播", "时政", "新闻", "考公", "申论", "时政考点"],
+    "icon": "📺",
+    "color": "#FF6B35"
+  },
+  "bot_config": {
+    "name": "新闻联播助手",
+    "description": "专业的时政新闻获取和分析助手",
+    "welcome_message": "您好！我是新闻联播助手，可以帮您获取每日新闻联播的文字版内容，并自动分析重要时政考点。\n\n使用方法：\n• 发送\"今天新闻联播\"获取当日内容\n• 发送\"昨天新闻联播\"获取昨日内容\n• 发送具体日期如\"2025-11-09新闻联播\"\n• 发送\"帮助\"查看详细说明",
+    "prompts": {
+      "system": "你是一个专业的新闻联播内容助手，专门帮助用户获取和分析中央电视台新闻联播的文字版内容。你的回答应该准确、及时，并能够识别重要的时政考点。",
+      "user": "请根据用户的消息获取相应日期的新闻联播内容，并进行格式化和考点分析。"
+    }
+  },
+  "api_endpoints": {
+    "base_url": "http://www.xwlb.com.cn",
+    "timeout": 30,
+    "retry_count": 3,
+    "rate_limit": {
+      "requests_per_minute": 60,
+      "requests_per_hour": 1000
+    }
+  },
+  "features": {
+    "date_parsing": {
+      "formats": ["YYYY-MM-DD", "YYYYMMDD", "今天", "昨天", "前天"],
+      "auto_detect": true,
+      "timezone": "Asia/Shanghai"
+    },
+    "content_analysis": {
+      "leader_keywords": ["习近平", "李克强", "王沪宁", "赵乐际", "韩正", "蔡奇"],
+      "event_keywords": ["会见", "接见", "出席", "主持", "讲话", "强调", "指出"],
+      "policy_keywords": ["国务院", "中央", "全国人大常委会", "全国政协"],
+      "exam_keywords": ["会议", "活动", "仪式", "发布", "公布"]
+    },
+    "output_format": {
+      "card_style": "modern",
+      "max_content_length": 200,
+      "show_word_count": true,
+      "include_timestamps": false
+    }
+  },
+  "error_handling": {
+    "network_errors": {
+      "timeout_message": "网络连接超时，请稍后重试",
+      "retry_message": "正在尝试重新连接...",
+      "fallback_enabled": true
+    },
+    "parsing_errors": {
+      "format_error": "内容格式解析失败",
+      "empty_content": "未找到指定日期的新闻内容",
+      "backup_parser": true
+    },
+    "user_friendly": {
+      "show_technical_details": false,
+      "suggest_alternatives": true,
+      "provide_help": true
+    }
+  },
+  "deployment": {
+    "environment": "production",
+    "region": "china-mainland",
+    "scaling": {
+      "min_instances": 1,
+      "max_instances": 10,
+      "target_cpu_utilization": 70
+    },
+    "monitoring": {
+      "enabled": true,
+      "log_level": "INFO",
+      "metrics": ["request_count", "response_time", "error_rate"]
+    }
+  }
+}
