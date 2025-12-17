@@ -89,7 +89,7 @@ class XinwenLianboCrawler:
             return
         
         # 创建文件名
-        filename = f"新闻联播_{date}.txt"
+        filename = f"data/news/{date}_新闻联播.txt"
         
         try:
             with open(filename, 'w', encoding='utf-8') as f:
@@ -97,7 +97,7 @@ class XinwenLianboCrawler:
                 f.write("=" * 50 + "\n\n")
                 
                 for i, news in enumerate(news_items, 1):
-                    f.write(f"【新闻 {i}】{news['title']}\n")
+                    f.write(f"{i}. {news['title']}\n")
                     f.write("-" * 30 + "\n")
                     f.write(f"{news['content']}\n\n")
             
@@ -115,7 +115,7 @@ class XinwenLianboCrawler:
         print("=" * 50)
         
         for i, news in enumerate(news_items[:5], 1):  # 只打印前5条
-            print(f"【新闻 {i}】{news['title']}")
+            print(f"【{i}】{news['title']}")
             # 只显示内容的前100个字符
             content_preview = news['content'][:100] + "..." if len(news['content']) > 100 else news['content']
             print(f"  {content_preview}")

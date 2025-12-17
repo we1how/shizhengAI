@@ -15,7 +15,7 @@ class JinritanCrawler(BaseCrawler):
     
     def __init__(self):
         super().__init__()
-        self.base_url = "http://192.168.1.149:1200/banyuetan/jinritan"
+        self.base_url = "http://localhost:1200/banyuetan/jinritan"
         self.feed_url = self.base_url
     
     def parse_xml_content(self, xml_content: str) -> List[Dict]:
